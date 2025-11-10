@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Снаряжение для выживания в Псковской области</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        .intro {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .intro h2 {
+            color: #2980b9;
+            margin-bottom: 10px;
+        }
+        
+        .season-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .season-btn {
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #ecf0f1;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .season-btn:hover {
+            background-color: #d5dbdb;
+        }
+        
+        .season-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .duration-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .duration-btn {
+            padding: 8px 15px;
+            margin: 5px;
+            background-color: #ecf0f1;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .duration-btn:hover {
+            background-color: #d5dbdb;
+        }
+        
+        .duration-btn.active {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #f1f2f6;
+        }
+        
+        .category {
+            font-weight: bold;
+            color: #2c3e50;
+            background-color: #ecf0f1 !important;
+        }
+        
+        .essential {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .important {
+            color: #e67e22;
+        }
+        
+        .optional {
+            color: #3498db;
+        }
+        
+        .season-section {
+            display: none;
+        }
+        
+        .season-section.active {
+            display: block;
+        }
+        
+        .tips {
+            background-color: #fff9e6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 5px solid #f1c40f;
+        }
+        
+        .tips h2 {
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Снаряжение для выживания в Псковской области</h1>
+            <p class="subtitle">На реках и озерах: от одного дня до года</p>
+        </header>
+        
+        <section class="intro">
+            <h2>О Псковской области</h2>
+            <p>Псковская область расположена на северо-западе России и известна своими многочисленными озерами и реками. Климат умеренно-континентальный с прохладным летом и умеренно холодной зимой. При выживании в этой местности важно учитывать сезонные изменения и доступность ресурсов.</p>
+        </section>
+        
+        <div class="season-selector">
+            <button class="season-btn active" data-season="winter">Зима</button>
+            <button class="season-btn" data-season="spring">Весна</button>
+            <button class="season-btn" data-season="summer">Лето</button>
+            <button class="season-btn" data-season="autumn">Осень</button>
+        </div>
+        
+        <div class="duration-selector">
+            <button class="duration-btn active" data-duration="1-3">1-3 дня</button>
+            <button class="duration-btn" data-duration="1-2">1-2 недели</button>
+            <button class="duration-btn" data-duration="1-3">1-3 месяца</button>
+            <button class="duration-btn" data-duration="6-12">6-12 месяцев</button>
+        </div>
+        
+        <section id="winter" class="season-section active">
+            <h2>Зимнее снаряжение (декабрь-февраль)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Категория</th>
+                        <th>Предмет</th>
+                        <th>1-3 дня</th>
+                        <th>1-2 недели</th>
+                        <th>1-3 месяца</th>
+                        <th>6-12 месяцев</th>
+                        <th>Примечания</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="category" colspan="7">Укрытие и сон</td>
+                    </tr>
+                    <tr>
+                        <td>Укрытие</td>
+                        <td>Зимняя палатка/строительные материалы</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Защита от ветра и снега</td>
+                    </tr>
+                    <tr>
+                        <td>Теплоизоляция</td>
+                        <td>Зимний спальник (-20°C и ниже)</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Температура может опускаться до -30°C</td>
+                    </tr>
+                    <tr>
+                        <td>Отопление</td>
+                        <td>Печка-буржуйка/дрова</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Для длительного выживания необходимо</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Вода и питание</td>
+                    </tr>
+                    <tr>
+                        <td>Вода</td>
+                        <td>Термос/тара для растопки снега</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Снег - основной источник воды</td>
+                    </tr>
+                    <tr>
+                        <td>Питание</td>
+                        <td>Высококалорийные продукты</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Энергозатраты зимой выше</td>
+                    </tr>
+                    <tr>
+                        <td>Рыбалка</td>
+                        <td>Снасти для подледной рыбалки</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Ледобур, удочки, блесны</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Одежда</td>
+                    </tr>
+                    <tr>
+                        <td>Обувь</td>
+                        <td>Валенки/зимние ботинки</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>С термостельками, непромокаемые</td>
+                    </tr>
+                    <tr>
+                        <td>Верхняя одежда</td>
+                        <td>Пуховик/термобелье</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Многослойность важна</td>
+                    </tr>
+                    <tr>
+                        <td>Аксессуары</td>
+                        <td>Бафф, шапка, рукавицы</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Защита от обморожения</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Безопасность и инструменты</td>
+                    </tr>
+                    <tr>
+                        <td>Навигация</td>
+                        <td>GPS/карта/компас</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Снег может скрыть ориентиры</td>
+                    </tr>
+                    <tr>
+                        <td>Связь</td>
+                        <td>Спутниковый телефон/рация</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Для экстренных случаев</td>
+                    </tr>
+                    <tr>
+                        <td>Инструменты</td>
+                        <td>Пила/топор для заготовки дров</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Необходимы для отопления и строительства</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="spring" class="season-section">
+            <h2>Весеннее снаряжение (март-май)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Категория</th>
+                        <th>Предмет</th>
+                        <th>1-3 дня</th>
+                        <th>1-2 недели</th>
+                        <th>1-3 месяца</th>
+                        <th>6-12 месяцев</th>
+                        <th>Примечания</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="category" colspan="7">Укрытие и сон</td>
+                    </tr>
+                    <tr>
+                        <td>Укрытие</td>
+                        <td>Водонепроницаемая палатка</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Защита от дождя и талого снега</td>
+                    </tr>
+                    <tr>
+                        <td>Теплоизоляция</td>
+                        <td>Спальник (0°C до -10°C)</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Ночью возможны заморозки</td>
+                    </tr>
+                    <tr>
+                        <td>Влагозащита</td>
+                        <td>Непромокаемый тент/полиэтилен</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Весной часты дожди</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Вода и питание</td>
+                    </tr>
+                    <tr>
+                        <td>Вода</td>
+                        <td>Фильтр для воды/таблетки</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Тающий снег может загрязнять воду</td>
+                    </tr>
+                    <tr>
+                        <td>Питание</td>
+                        <td>Запас еды/средства добычи</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Рыбалка становится доступнее</td>
+                    </tr>
+                    <tr>
+                        <td>Рыбалка</td>
+                        <td>Спиннинг/удочки/сети</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>После схода льда</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Одежда</td>
+                    </tr>
+                    <tr>
+                        <td>Обувь</td>
+                        <td>Непромокаемые ботинки/сапоги</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Много грязи и воды</td>
+                    </tr>
+                    <tr>
+                        <td>Верхняя одежда</td>
+                        <td>Ветровка/дождевик/термобелье</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Погода переменчива</td>
+                    </tr>
+                    <tr>
+                        <td>Запасная одежда</td>
+                        <td>Сменный комплект</td>
+                        <td class="optional">Опционально</td>
+                        <td class important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Легко промокнуть</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Безопасность и инструменты</td>
+                    </tr>
+                    <tr>
+                        <td>Навигация</td>
+                        <td>Карта/компас/GPS</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Разлив рек меняет ландшафт</td>
+                    </tr>
+                    <tr>
+                        <td>Спасжилет</td>
+                        <td>Для перемещения у воды</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Весной сильное течение</td>
+                    </tr>
+                    <tr>
+                        <td>Инструменты</td>
+                        <td>Топор/пила/нож</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Для различных работ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="summer" class="season-section">
+            <h2>Летнее снаряжение (июнь-август)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Категория</th>
+                        <th>Предмет</th>
+                        <th>1-3 дня</th>
+                        <th>1-2 недели</th>
+                        <th>1-3 месяца</th>
+                        <th>6-12 месяцев</th>
+                        <th>Примечания</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="category" colspan="7">Укрытие и сон</td>
+                    </tr>
+                    <tr>
+                        <td>Укрытие</td>
+                        <td>Палатка/тент/москитная сетка</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Защита от насекомых важна</td>
+                    </tr>
+                    <tr>
+                        <td>Спальник</td>
+                        <td>Летний (+10°C и выше)</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Ночью может быть прохладно</td>
+                    </tr>
+                    <tr>
+                        <td>Влагозащита</td>
+                        <td>Непромокаемый тент</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Летом возможны ливни</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Вода и питание</td>
+                    </tr>
+                    <tr>
+                        <td>Вода</td>
+                        <td>Фильтр/таблетки/кипячение</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>В стоячих водоемах могут быть бактерии</td>
+                    </tr>
+                    <tr>
+                        <td>Питание</td>
+                        <td>Продукты/средства добычи пищи</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Лето - лучшее время для рыбалки и сбора ягод</td>
+                    </tr>
+                    <tr>
+                        <td>Рыбалка</td>
+                        <td>Спиннинг/удочки/сети</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Основной источник белка</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Одежда</td>
+                    </tr>
+                    <tr>
+                        <td>Обувь</td>
+                        <td>Ботинки/сандалии для воды</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Для разных условий</td>
+                    </tr>
+                    <tr>
+                        <td>Верхняя одежда</td>
+                        <td>Легкая/дождевик/сетка от мошек</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Защита от насекомых критически важна</td>
+                    </tr>
+                    <tr>
+                        <td>Головной убор</td>
+                        <td>Кепка/панама/накомарник</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Защита от солнца и насекомых</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Безопасность и инструменты</td>
+                    </tr>
+                    <tr>
+                        <td>Навигация</td>
+                        <td>Карта/компас/GPS</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Ориентирование в лесу</td>
+                    </tr>
+                    <tr>
+                        <td>Репелленты</td>
+                        <td>Средства от комаров и клещей</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Клещи могут переносить болезни</td>
+                    </tr>
+                    <tr>
+                        <td>Инструменты</td>
+                        <td>Нож/топор/пила</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Для различных задач</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="autumn" class="season-section">
+            <h2>Осеннее снаряжение (сентябрь-ноябрь)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Категория</th>
+                        <th>Предмет</th>
+                        <th>1-3 дня</th>
+                        <th>1-2 недели</th>
+                        <th>1-3 месяца</th>
+                        <th>6-12 месяцев</th>
+                        <th>Примечания</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="category" colspan="7">Укрытие и сон</td>
+                    </tr>
+                    <tr>
+                        <td>Укрытие</td>
+                        <td>Палатка с хорошей изоляцией</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Защита от дождя и холода</td>
+                    </tr>
+                    <tr>
+                        <td>Теплоизоляция</td>
+                        <td>Трехсезонный спальник (до -5°C)</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Температура постепенно снижается</td>
+                    </tr>
+                    <tr>
+                        <td>Отопление</td>
+                        <td>Печка/сухие дрова</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Осенью влажно и холодно</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Вода и питание</td>
+                    </tr>
+                    <tr>
+                        <td>Вода</td>
+                        <td>Фильтр/таблетки/кипячение</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Вода может быть загрязнена</td>
+                    </tr>
+                    <tr>
+                        <td>Питание</td>
+                        <td>Запасы/средства добычи пищи</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Рыбалка еще возможна, грибы, ягоды</td>
+                    </tr>
+                    <tr>
+                        <td>Заготовки</td>
+                        <td>Сушка/консервация продуктов</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Подготовка к зиме</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Одежда</td>
+                    </tr>
+                    <tr>
+                        <td>Обувь</td>
+                        <td>Непромокаемые ботинки/сапоги</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Много грязи и луж</td>
+                    </tr>
+                    <tr>
+                        <td>Верхняя одежда</td>
+                        <td>Утепленная куртка/дождевик</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Погода переменчива</td>
+                    </tr>
+                    <tr>
+                        <td>Термобелье</td>
+                        <td>Утепленное нижнее белье</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Для сохранения тепла</td>
+                    </tr>
+                    <tr>
+                        <td class="category" colspan="7">Безопасность и инструменты</td>
+                    </tr>
+                    <tr>
+                        <td>Навигация</td>
+                        <td>Карта/компас/GPS</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Опавшая листва скрывает тропы</td>
+                    </tr>
+                    <tr>
+                        <td>Связь</td>
+                        <td>Спутниковый телефон/рация</td>
+                        <td class="optional">Опционально</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Для экстренных случаев</td>
+                    </tr>
+                    <tr>
+                        <td>Инструменты</td>
+                        <td>Топор/пила/нож</td>
+                        <td class="important">Важно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td class="essential">Обязательно</td>
+                        <td>Для заготовки дров и строительства</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section class="tips">
+            <h2>Важные советы по выживанию в Псковской области</h2>
+            <ul>
+                <li>Всегда сообщайте кому-то о своем маршруте и предполагаемых сроках возвращения</li>
+                <li>Изучите местную флору и фауну - некоторые растения ядовиты, а животные могут быть опасны</li>
+                <li>Вблизи водоемов будьте осторожны с клещами, особенно в весенне-летний период</li>
+                <li>Имейте при себе аптечку с противоаллергическими, противовоспалительными и антисептическими средствами</li>
+                <li>Осенью и весной будьте готовы к быстрой смене погодных условий</li>
+                <li>Для длительного выживания научитесь добывать и очищать воду, разводить огонь разными способами</li>
+                <li>Зимой избегайте выхода на лед непроверенных водоемов</li>
+                <li>Летом используйте репелленты и защитную одежду от насекомых</li>
+            </ul>
+        </section>
+        
+        <footer>
+            <p>Данный список является рекомендательным и может быть дополнен в зависимости от конкретных условий и личных потребностей.</p>
+            <p>© 2023 Снаряжение для выживания в Псковской области</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Обработчики для переключения сезонов
+            const seasonButtons = document.querySelectorAll('.season-btn');
+            const seasonSections = document.querySelectorAll('.season-section');
+            
+            seasonButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const season = this.getAttribute('data-season');
+                    
+                    // Убираем активный класс у всех кнопок
+                    seasonButtons.forEach(btn => btn.classList.remove('active'));
+                    // Добавляем активный класс текущей кнопке
+                    this.classList.add('active');
+                    
+                    // Скрываем все секции
+                    seasonSections.forEach(section => section.classList.remove('active'));
+                    // Показываем нужную секцию
+                    document.getElementById(season).classList.add('active');
+                });
+            });
+            
+            // Обработчики для переключения длительности
+            const durationButtons = document.querySelectorAll('.duration-btn');
+            
+            durationButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Убираем активный класс у всех кнопок
+                    durationButtons.forEach(btn => btn.classList.remove('active'));
+                    // Добавляем активный класс текущей кнопке
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
