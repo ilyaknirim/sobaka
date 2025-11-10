@@ -74,6 +74,11 @@
             cursor: pointer;
             transition: all 0.3s;
             font-weight: bold;
+            min-height: 44px; /* Минимальный размер для удобного нажатия */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation; /* Улучшение отклика на касание */
         }
         
         .season-btn:hover {
@@ -100,6 +105,11 @@
             border-radius: 5px;
             cursor: pointer;
             transition: all 0.3s;
+            min-height: 44px; /* Минимальный размер для удобного нажатия */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation; /* Улучшение отклика на касание */
         }
         
         .duration-btn:hover {
@@ -111,10 +121,59 @@
             color: white;
         }
         
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            position: relative;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #3498db #f1f1f1;
+        }
+
+        /* Стили для полосы прокрутки в Webkit браузерах */
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: #3498db;
+            border-radius: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #2980b9;
+        }
+
+        .table-container::after {
+            content: '→';
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            font-size: 1.2rem;
+            color: #3498db;
+            opacity: 0.8;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .table-container.fully-visible::after {
+            opacity: 0;
+        }
+
         table {
             width: 100%;
+            min-width: 600px;
             border-collapse: collapse;
-            margin-bottom: 30px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
         }
         
@@ -123,11 +182,28 @@
             color: white;
             padding: 15px;
             text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            th {
+                padding: 10px 5px;
+                font-size: 0.8rem;
+            }
         }
         
         td {
             padding: 12px 15px;
             border-bottom: 1px solid #eaeaea;
+        }
+
+        @media (max-width: 768px) {
+            td {
+                padding: 8px 5px;
+                font-size: 0.8rem;
+            }
         }
         
         tr:nth-child(even) {
@@ -197,6 +273,103 @@
                 font-size: 0.9rem;
             }
         }
+
+        /* Новые стили для мобильных устройств */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+                border-radius: 0;
+            }
+
+            th, td {
+                padding: 8px 5px;
+                font-size: 0.8rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .intro, .tips {
+                padding: 15px;
+            }
+
+            .season-btn, .duration-btn {
+                padding: 8px 15px;
+                margin: 3px;
+                font-size: 0.9rem;
+            }
+
+            /* Преобразование таблиц для мобильных устройств */
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            th, td {
+                min-width: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.3rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .intro, .tips {
+                padding: 10px;
+            }
+
+            .season-btn, .duration-btn {
+                padding: 6px 12px;
+                margin: 2px;
+                font-size: 0.8rem;
+            }
+
+            th, td {
+                padding: 5px 3px;
+                font-size: 0.7rem;
+            }
+
+            /* Еще больше оптимизации для маленьких экранов */
+            table {
+                font-size: 0.7rem;
+            }
+
+            th:nth-child(4),
+            td:nth-child(4),
+            th:nth-child(5),
+            td:nth-child(5),
+            th:nth-child(6),
+            td:nth-child(6) {
+                display: none;
+            }
+
+            .category {
+                font-size: 0.8rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -227,18 +400,19 @@
         
         <section id="winter" class="season-section active">
             <h2>Зимнее снаряжение (декабрь-февраль)</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Категория</th>
-                        <th>Предмет</th>
-                        <th>1-3 дня</th>
-                        <th>1-2 недели</th>
-                        <th>1-3 месяца</th>
-                        <th>6-12 месяцев</th>
-                        <th>Примечания</th>
-                    </tr>
-                </thead>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Категория</th>
+                            <th>Предмет</th>
+                            <th>1-3 дня</th>
+                            <th>1-2 недели</th>
+                            <th>1-3 месяца</th>
+                            <th>6-12 месяцев</th>
+                            <th>Примечания</th>
+                        </tr>
+                    </thead>
                 <tbody>
                     <tr>
                         <td class="category" colspan="7">Укрытие и сон</td>
@@ -361,23 +535,25 @@
                         <td>Необходимы для отопления и строительства</td>
                     </tr>
                 </tbody>
-            </table>
+                </table>
+            </div>
         </section>
         
         <section id="spring" class="season-section">
             <h2>Весеннее снаряжение (март-май)</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Категория</th>
-                        <th>Предмет</th>
-                        <th>1-3 дня</th>
-                        <th>1-2 недели</th>
-                        <th>1-3 месяца</th>
-                        <th>6-12 месяцев</th>
-                        <th>Примечания</th>
-                    </tr>
-                </thead>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Категория</th>
+                            <th>Предмет</th>
+                            <th>1-3 дня</th>
+                            <th>1-2 недели</th>
+                            <th>1-3 месяца</th>
+                            <th>6-12 месяцев</th>
+                            <th>Примечания</th>
+                        </tr>
+                    </thead>
                 <tbody>
                     <tr>
                         <td class="category" colspan="7">Укрытие и сон</td>
@@ -500,23 +676,25 @@
                         <td>Для различных работ</td>
                     </tr>
                 </tbody>
-            </table>
+                </table>
+            </div>
         </section>
         
         <section id="summer" class="season-section">
             <h2>Летнее снаряжение (июнь-август)</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Категория</th>
-                        <th>Предмет</th>
-                        <th>1-3 дня</th>
-                        <th>1-2 недели</th>
-                        <th>1-3 месяца</th>
-                        <th>6-12 месяцев</th>
-                        <th>Примечания</th>
-                    </tr>
-                </thead>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Категория</th>
+                            <th>Предмет</th>
+                            <th>1-3 дня</th>
+                            <th>1-2 недели</th>
+                            <th>1-3 месяца</th>
+                            <th>6-12 месяцев</th>
+                            <th>Примечания</th>
+                        </tr>
+                    </thead>
                 <tbody>
                     <tr>
                         <td class="category" colspan="7">Укрытие и сон</td>
@@ -639,23 +817,25 @@
                         <td>Для различных задач</td>
                     </tr>
                 </tbody>
-            </table>
+                </table>
+            </div>
         </section>
         
         <section id="autumn" class="season-section">
             <h2>Осеннее снаряжение (сентябрь-ноябрь)</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Категория</th>
-                        <th>Предмет</th>
-                        <th>1-3 дня</th>
-                        <th>1-2 недели</th>
-                        <th>1-3 месяца</th>
-                        <th>6-12 месяцев</th>
-                        <th>Примечания</th>
-                    </tr>
-                </thead>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Категория</th>
+                            <th>Предмет</th>
+                            <th>1-3 дня</th>
+                            <th>1-2 недели</th>
+                            <th>1-3 месяца</th>
+                            <th>6-12 месяцев</th>
+                            <th>Примечания</th>
+                        </tr>
+                    </thead>
                 <tbody>
                     <tr>
                         <td class="category" colspan="7">Укрытие и сон</td>
@@ -778,7 +958,8 @@
                         <td>Для заготовки дров и строительства</td>
                     </tr>
                 </tbody>
-            </table>
+                </table>
+            </div>
         </section>
         
         <section class="tips">
@@ -803,6 +984,23 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Функция для проверки видимости таблиц
+            function checkTableVisibility() {
+                const tableContainers = document.querySelectorAll('.table-container');
+
+                tableContainers.forEach(container => {
+                    if (container.scrollWidth <= container.clientWidth) {
+                        container.classList.add('fully-visible');
+                    } else {
+                        container.classList.remove('fully-visible');
+                    }
+                });
+            }
+
+            // Проверяем видимость таблиц при загрузке и изменении размера окна
+            checkTableVisibility();
+            window.addEventListener('resize', checkTableVisibility);
+
             // Обработчики для переключения сезонов
             const seasonButtons = document.querySelectorAll('.season-btn');
             const seasonSections = document.querySelectorAll('.season-section');
@@ -820,6 +1018,9 @@
                     seasonSections.forEach(section => section.classList.remove('active'));
                     // Показываем нужную секцию
                     document.getElementById(season).classList.add('active');
+
+                    // Проверяем видимость таблиц после переключения
+                    setTimeout(checkTableVisibility, 100);
                 });
             });
             
